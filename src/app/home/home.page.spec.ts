@@ -1,7 +1,8 @@
+import { provideHttpClient } from '@angular/common/http';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { RouterModule } from '@angular/router';
+import { IonicModule } from '@ionic/angular/lazy';
 
-import { HomePageModule } from './home.module';
 import { HomePage } from './home.page';
 
 describe('HomePage', () => {
@@ -10,7 +11,9 @@ describe('HomePage', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [HomePageModule, RouterModule.forRoot([])]
+      declarations: [HomePage],
+      imports: [IonicModule.forRoot(), RouterModule.forRoot([])],
+      providers: [provideHttpClient()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(HomePage);
@@ -18,7 +21,17 @@ describe('HomePage', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  it('deve criar a página', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('não deve buscar livros automaticamente', () => {
+    expect(component.jaBuscou).toBe(false);
+    expect(component.livros.length).toBe(0);
+    expect(component.carregando).toBe(false);
+  });
+
+  it('deve exibir o botão "Buscar Livros"', () => {
+    expect(fixture.nativeElement.textContent).toContain('Buscar Livros');
   });
 });
