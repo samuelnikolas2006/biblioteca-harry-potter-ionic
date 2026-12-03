@@ -10,6 +10,10 @@ A aplicação consome a [PotterAPI](https://potterapi-fedeperin.vercel.app/) e a
   <img src="docs/inicial.png" width="260" alt="Tela inicial antes da busca">
 </p>
 
+## Demonstração online
+
+A versão web pode ser testada em: **https://samuelnikolas2006.github.io/biblioteca-harry-potter-ionic/**
+
 ## Funcionalidades
 
 - Botão com o texto exato **“Buscar Livros”** — a consulta à API só acontece quando ele é tocado;
