@@ -1,0 +1,1 @@
+import{fn as f}from"./main-LEZ4762I.js";var n=()=>{if(f!==void 0)return f.Capacitor};export{n as t};
